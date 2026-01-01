@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Mini Projects Day-7</title>
+</head>
+
+<body>
+    <!-- Project-1 -->
+    <h4>Mini Project 1 : Employee Management System</h4>
+    <div class="employee-app1">
+        <h2 class="title1">Employee Management System</h2>
+
+        <!-- Input Section -->
+        <div class="input-section1">
+            <input type="text" id="empName1_1" placeholder="Enter employee name" class="input1">
+            <input type="text" id="empPosition1_1" placeholder="Enter position" class="input1">
+            <input type="number" id="empSalary1_1" placeholder="Enter salary" class="input1">
+            <button onclick="addEmployee1()" class="add-btn1">Add Employee</button>
+        </div>
+
+        <!-- Output Section -->
+        <div class="output-section1">
+            <table id="employeeTable1" border="1" class="table1">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Position</th>
+                        <th>Salary</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Employee rows will be added here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function Employee1(name, position, salary) {
+            this.name = name;
+            this.position = position;
+            this.salary = salary;
+            this.increaseSalary = function (amount) {
+                this.salary += amount;
+            };
+        }
+
+        let employees1 = [];
+
+        function addEmployee1() {
+            let empName1_1 = document.getElementById('empName1_1').value.trim();
+            let empPosition1_1 = document.getElementById('empPosition1_1').value.trim();
+            let empSalary1_1 = parseFloat(document.getElementById('empSalary1_1').value);
+            let tableBody1 = document.getElementById('employeeTable1').getElementsByTagName('tbody')[0];
+
+            if (!empName1_1 || !empPosition1_1 || isNaN(empSalary1_1) || empSalary1_1 <= 0) {
+                alert("Please enter valid employee details");
+                return;
+            }
+
+            let newEmp1 = new Employee1(empName1_1, empPosition1_1, empSalary1_1);
+            employees1.push(newEmp1);
+
+            // Add row to table
+            let row1 = tableBody1.insertRow();
+            row1.insertCell(0).textContent = newEmp1.name;
+            row1.insertCell(1).textContent = newEmp1.position;
+            row1.insertCell(2).textContent = newEmp1.salary.toFixed(2);
+
+            // Action button to increase salary
+            let actionCell1 = row1.insertCell(3);
+            let btn1 = document.createElement('button');
+            btn1.textContent = "Increase Salary";
+            btn1.onclick = function () {
+                let amount1 = parseFloat(prompt("Enter amount to increase salary:"));
+                if (!isNaN(amount1) && amount1 > 0) {
+                    newEmp1.increaseSalary(amount1);
+                    row1.cells[2].textContent = newEmp1.salary.toFixed(2);
+                } else {
+                    alert("Invalid amount");
+                }
+            };
+            actionCell1.appendChild(btn1);
+
+            // Clear input fields
+            document.getElementById('empName1_1').value = '';
+            document.getElementById('empPosition1_1').value = '';
+            document.getElementById('empSalary1_1').value = '';
+        }
+    </script>
+
+
+    <!-- Project-2 -->
+    <h4>Mini Project 2 : Library Management System (Using Constructor)</h4>
+    <div class="library-app2">
+        <h2 class="title2">Library Management System</h2>
+
+        <!-- Input Section -->
+        <div class="input-section2">
+            <input type="text" id="bookTitle2_1" placeholder="Enter book title" class="input2">
+            <input type="text" id="bookAuthor2_1" placeholder="Enter author" class="input2">
+            <input type="number" id="bookYear2_1" placeholder="Enter year" class="input2">
+            <button onclick="addBook2()" class="add-btn2">Add Book</button>
+            <input type="text" id="searchTitle2_1" placeholder="Search by title" class="input2">
+            <button onclick="searchBook2()" class="search-btn2">Search</button>
+            <button onclick="viewBooks2()" class="view-btn2">View All Books</button>
+        </div>
+
+        <!-- Output Section -->
+        <div class="output-section2">
+            <table id="bookTable2" border="1" class="table2">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Year</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Book rows will be added here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function Book2(title, author, year) {
+            this.title = title;
+            this.author = author;
+            this.year = year;
+        }
+
+        let books2 = [];
+
+        function addBook2() {
+            let title2_1 = document.getElementById('bookTitle2_1').value.trim();
+            let author2_1 = document.getElementById('bookAuthor2_1').value.trim();
+            let year2_1 = parseInt(document.getElementById('bookYear2_1').value);
+            let tableBody2 = document.getElementById('bookTable2').getElementsByTagName('tbody')[0];
+
+            if (!title2_1 || !author2_1 || isNaN(year2_1) || year2_1 <= 0) {
+                alert("Please enter valid book details");
+                return;
+            }
+
+            let newBook2 = new Book2(title2_1, author2_1, year2_1);
+            books2.push(newBook2);
+            viewBooks2();
+
+            document.getElementById('bookTitle2_1').value = '';
+            document.getElementById('bookAuthor2_1').value = '';
+            document.getElementById('bookYear2_1').value = '';
+        }
+
+        function viewBooks2(filteredBooks2 = null) {
+            let tableBody2 = document.getElementById('bookTable2').getElementsByTagName('tbody')[0];
+            tableBody2.innerHTML = '';
+            let displayBooks2 = filteredBooks2 || books2;
+
+            displayBooks2.forEach(book2_1 => {
+                let row2 = tableBody2.insertRow();
+                row2.insertCell(0).textContent = book2_1.title;
+                row2.insertCell(1).textContent = book2_1.author;
+                row2.insertCell(2).textContent = book2_1.year;
+            });
+        }
+
+        function searchBook2() {
+            let searchTitle2_1 = document.getElementById('searchTitle2_1').value.trim().toLowerCase();
+            if (!searchTitle2_1) {
+                alert("Please enter a title to search");
+                return;
+            }
+            let filtered2 = books2.filter(book => book.title.toLowerCase().includes(searchTitle2_1));
+            viewBooks2(filtered2);
+        }
+    </script>
+
+
+    <!-- Project-3 -->
+    <h4>Mini Project 3: Student Record Manager (Using Constructor & Prototypes) </h4>
+    <div class="student-app3">
+        <h2 class="title3">Student Record Manager</h2>
+
+        <!-- Input Section -->
+        <div class="input-section3">
+            <input type="text" id="studentName3_1" placeholder="Enter student name" class="input3">
+            <input type="text" id="studentRoll3_1" placeholder="Enter roll number" class="input3">
+            <input type="number" id="studentMarks3_1" placeholder="Enter marks" class="input3">
+            <button onclick="addStudent3()" class="add-btn3">Add Student</button>
+            <button onclick="viewStudents3()" class="view-btn3">View All Students</button>
+        </div>
+
+        <!-- Output Section -->
+        <div class="output-section3">
+            <table id="studentTable3" border="1" class="table3">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Roll Number</th>
+                        <th>Marks</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Student rows will appear here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function Student3(name, rollNumber, marks) {
+            this.name = name;
+            this.rollNumber = rollNumber;
+            this.marks = marks;
+        }
+
+        Student3.prototype.getGrade = function () {
+            if (this.marks >= 90) return 'A';
+            else if (this.marks >= 75) return 'B';
+            else if (this.marks >= 50) return 'C';
+            else return 'F';
+        };
+
+        let students3 = [];
+
+        function addStudent3() {
+            let studentName3_1 = document.getElementById('studentName3_1').value.trim();
+            let studentRoll3_1 = document.getElementById('studentRoll3_1').value.trim();
+            let studentMarks3_1 = parseFloat(document.getElementById('studentMarks3_1').value);
+
+            if (!studentName3_1 || !studentRoll3_1 || isNaN(studentMarks3_1) || studentMarks3_1 < 0 || studentMarks3_1 > 100) {
+                alert("Please enter valid student details");
+                return;
+            }
+
+            let newStudent3 = new Student3(studentName3_1, studentRoll3_1, studentMarks3_1);
+            students3.push(newStudent3);
+
+            document.getElementById('studentName3_1').value = '';
+            document.getElementById('studentRoll3_1').value = '';
+            document.getElementById('studentMarks3_1').value = '';
+
+            viewStudents3();
+        }
+
+        function viewStudents3() {
+            let tableBody3 = document.getElementById('studentTable3').getElementsByTagName('tbody')[0];
+            tableBody3.innerHTML = '';
+
+            students3.forEach(student3_1 => {
+                let row3 = tableBody3.insertRow();
+                row3.insertCell(0).textContent = student3_1.name;
+                row3.insertCell(1).textContent = student3_1.rollNumber;
+                row3.insertCell(2).textContent = student3_1.marks;
+                row3.insertCell(3).textContent = student3_1.getGrade();
+            });
+        }
+    </script>
+
+
+
+    <!-- Project-4 -->
+    <h4>Mini Project 4: Budget Manager (Using Modules + Factory Functions) </h4>
+    <div class="budget-app4">
+        <h2 class="title4">Budget Manager</h2>
+
+        <!-- Input Section -->
+        <div class="input-section4">
+            <input type="text" id="desc4_1" placeholder="Description" class="input4">
+            <input type="number" id="amount4_1" placeholder="Amount" class="input4">
+            <select id="type4_1" class="input4">
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+            </select>
+            <button onclick="addEntry4()" class="add-btn4">Add Entry</button>
+            <button onclick="viewBudget4()" class="view-btn4">View Budget</button>
+        </div>
+
+        <!-- Output Section -->
+        <div class="output-section4">
+            <pre id="output4" class="output4"></pre>
+        </div>
+    </div>
+
+    <script type="module">
+        // budget.js (module)
+        const budgetModule4 = (() => {
+            let incomes4 = [];
+            let expenses4 = [];
+
+            function addIncome4(desc, amount) {
+                incomes4.push({ desc, amount });
+            }
+
+            function addExpense4(desc, amount) {
+                expenses4.push({ desc, amount });
+            }
+
+            function getBalance4() {
+                const totalIncome4 = incomes4.reduce((sum, item) => sum + item.amount, 0);
+                const totalExpense4 = expenses4.reduce((sum, item) => sum + item.amount, 0);
+                return {
+                    totalIncome: totalIncome4,
+                    totalExpense: totalExpense4,
+                    balance: totalIncome4 - totalExpense4
+                };
+            }
+
+            function getEntries4() {
+                return { incomes: incomes4, expenses: expenses4 };
+            }
+
+            return { addIncome4, addExpense4, getBalance4, getEntries4 };
+        })();
+
+        // main.js
+        const addEntry4 = () => {
+            let desc4_1 = document.getElementById('desc4_1').value.trim();
+            let amount4_1 = parseFloat(document.getElementById('amount4_1').value);
+            let type4_1 = document.getElementById('type4_1').value;
+            let output4 = document.getElementById('output4');
+
+            if (!desc4_1 || isNaN(amount4_1) || amount4_1 <= 0) {
+                alert("Please enter valid description and amount");
+                return;
+            }
+
+            if (type4_1 === 'income') {
+                budgetModule4.addIncome4(desc4_1, amount4_1);
+                console.log(`Income Added: ${desc4_1} - $${amount4_1}`);
+            } else {
+                budgetModule4.addExpense4(desc4_1, amount4_1);
+                console.log(`Expense Added: ${desc4_1} - $${amount4_1}`);
+            }
+
+            document.getElementById('desc4_1').value = '';
+            document.getElementById('amount4_1').value = '';
+            viewBudget4();
+        };
+
+        const viewBudget4 = () => {
+            let output4 = document.getElementById('output4');
+            const { incomes, expenses } = budgetModule4.getEntries4();
+            const { totalIncome, totalExpense, balance } = budgetModule4.getBalance4();
+
+            let display4 = "Incomes:\n";
+            incomes.forEach((inc, i) => {
+                display4 += `${i + 1}. ${inc.desc} - $${inc.amount}\n`;
+            });
+
+            display4 += "\nExpenses:\n";
+            expenses.forEach((exp, i) => {
+                display4 += `${i + 1}. ${exp.desc} - $${exp.amount}\n`;
+            });
+
+            display4 += `\nTotal Income: $${totalIncome}\nTotal Expense: $${totalExpense}\nBalance: $${balance}`;
+            console.log(display4);
+            output4.textContent = display4;
+        };
+    </script>
+
+
+    <!-- Project-5 -->
+    <h4>Mini project 5 :Shopping Cart System </h4>
+    <div class="cart-app5">
+        <h2 class="title5">Shopping Cart System</h2>
+
+        <!-- Input Section -->
+        <div class="input-section5">
+            <input type="text" id="itemName5_1" placeholder="Enter item name" class="input5">
+            <input type="number" id="itemPrice5_1" placeholder="Enter item price" class="input5">
+            <button onclick="addItem5()" class="add-btn5">Add Item</button>
+            <button onclick="viewCart5()" class="view-btn5">View Cart</button>
+            <button onclick="removeItem5()" class="remove-btn5">Remove Item</button>
+        </div>
+
+        <!-- Output Section -->
+        <div class="output-section5">
+            <pre id="output5" class="output5"></pre>
+            <p id="totalPrice5" class="output5"></p>
+        </div>
+    </div>
+
+    <script>
+        let cart5 = [];
+
+        function addItem5() {
+            let itemName5_1 = document.getElementById('itemName5_1').value.trim();
+            let itemPrice5_1 = parseFloat(document.getElementById('itemPrice5_1').value);
+            let output5 = document.getElementById('output5');
+
+            if (!itemName5_1 || isNaN(itemPrice5_1) || itemPrice5_1 <= 0) {
+                console.log("Please enter valid item name and price");
+                output5.textContent = "Please enter valid item name and price";
+                return;
+            }
+
+            cart5.push({ name: itemName5_1, price: itemPrice5_1 });
+            console.log(`Added: ${itemName5_1} - $${itemPrice5_1.toFixed(2)}`);
+            output5.textContent = `Added: ${itemName5_1} - $${itemPrice5_1.toFixed(2)}`;
+            document.getElementById('itemName5_1').value = '';
+            document.getElementById('itemPrice5_1').value = '';
+            displayTotal5();
+        }
+
+        function viewCart5() {
+            let output5 = document.getElementById('output5');
+            if (cart5.length === 0) {
+                console.log("Cart is empty");
+                output5.textContent = "Cart is empty";
+                document.getElementById('totalPrice5').textContent = '';
+                return;
+            }
+
+            let cartList5 = "Cart Items:\n";
+            cart5.forEach((item5_2, index) => {
+                cartList5 += `${index + 1}. ${item5_2.name} - $${item5_2.price.toFixed(2)}\n`;
+            });
+            console.log(cartList5);
+            output5.textContent = cartList5;
+            displayTotal5();
+        }
+
+        function removeItem5() {
+            let index5_1 = parseInt(prompt("Enter the item number to remove:")) - 1;
+            let output5 = document.getElementById('output5');
+
+            if (index5_1 >= 0 && index5_1 < cart5.length) {
+                let removedItem5_1 = cart5.splice(index5_1, 1)[0];
+                console.log(`Removed: ${removedItem5_1.name} - $${removedItem5_1.price.toFixed(2)}`);
+                output5.textContent = `Removed: ${removedItem5_1.name} - $${removedItem5_1.price.toFixed(2)}`;
+                displayTotal5();
+            } else {
+                console.log("Invalid item number");
+                output5.textContent = "Invalid item number";
+            }
+        }
+
+        function displayTotal5() {
+            let totalPrice5 = document.getElementById('totalPrice5');
+            let total5_1 = cart5.reduce((sum, item5_3) => sum + item5_3.price, 0);
+            console.log(`Total Price: $${total5_1.toFixed(2)}`);
+            totalPrice5.textContent = `Total Price: $${total5_1.toFixed(2)}`;
+        }
+    </script>
+
+
+    <!-- Project-6 -->
+    <h4>Mini project 6 : Bank Account Management </h4>
+    <div class="bank-app6">
+        <h2 class="title6">Bank Account Management</h2>
+
+        <!-- Input Section -->
+        <div class="input-section6">
+            <input type="text" id="accountNumber6_1" placeholder="Enter account number" class="input6">
+            <input type="number" id="amount6_1" placeholder="Enter amount" class="input6">
+            <button onclick="deposit6()" class="deposit-btn6">Deposit</button>
+            <button onclick="withdraw6()" class="withdraw-btn6">Withdraw</button>
+            <button onclick="checkBalance6()" class="balance-btn6">Check Balance</button>
+        </div>
+
+        <!-- Output Section -->
+        <div class="output-section6">
+            <pre id="output6" class="output6"></pre>
+        </div>
+    </div>
+
+    <script>
+        function BankAccount6(accountNumber, balance) {
+            this.accountNumber = accountNumber;
+            this.balance = balance || 0;
+
+            this.deposit = function (amount) {
+                if (amount <= 0) return false;
+                this.balance += amount;
+                return true;
+            };
+
+            this.withdraw = function (amount) {
+                if (amount <= 0) return false;
+                if (amount > this.balance) return false;
+                this.balance -= amount;
+                return true;
+            };
+
+            this.getBalance = function () {
+                return this.balance;
+            };
+        }
+
+        let accounts6 = [];
+
+        function findAccount6(accountNumber) {
+            return accounts6.find(acc => acc.accountNumber === accountNumber);
+        }
+
+        function deposit6() {
+            let accNum6_1 = document.getElementById('accountNumber6_1').value.trim();
+            let amount6_1 = parseFloat(document.getElementById('amount6_1').value);
+            let output6 = document.getElementById('output6');
+
+            if (!accNum6_1 || isNaN(amount6_1) || amount6_1 <= 0) {
+                output6.textContent = "Enter valid account number and amount";
+                console.log("Enter valid account number and amount");
+                return;
+            }
+
+            let account6_1 = findAccount6(accNum6_1);
+            if (!account6_1) {
+                account6_1 = new BankAccount6(accNum6_1, 0);
+                accounts6.push(account6_1);
+            }
+
+            if (account6_1.deposit(amount6_1)) {
+                console.log(`Deposited $${amount6_1} to account ${accNum6_1}`);
+                output6.textContent = `Deposited $${amount6_1} to account ${accNum6_1}`;
+            }
+
+            document.getElementById('amount6_1').value = '';
+        }
+
+        function withdraw6() {
+            let accNum6_1 = document.getElementById('accountNumber6_1').value.trim();
+            let amount6_1 = parseFloat(document.getElementById('amount6_1').value);
+            let output6 = document.getElementById('output6');
+
+            if (!accNum6_1 || isNaN(amount6_1) || amount6_1 <= 0) {
+                output6.textContent = "Enter valid account number and amount";
+                console.log("Enter valid account number and amount");
+                return;
+            }
+
+            let account6_1 = findAccount6(accNum6_1);
+            if (!account6_1) {
+                output6.textContent = "Account not found";
+                console.log("Account not found");
+                return;
+            }
+
+            if (account6_1.withdraw(amount6_1)) {
+                console.log(`Withdrew $${amount6_1} from account ${accNum6_1}`);
+                output6.textContent = `Withdrew $${amount6_1} from account ${accNum6_1}`;
+            } else {
+                console.log("Insufficient balance");
+                output6.textContent = "Insufficient balance";
+            }
+
+            document.getElementById('amount6_1').value = '';
+        }
+
+        function checkBalance6() {
+            let accNum6_1 = document.getElementById('accountNumber6_1').value.trim();
+            let output6 = document.getElementById('output6');
+
+            let account6_1 = findAccount6(accNum6_1);
+            if (!account6_1) {
+                output6.textContent = "Account not found";
+                console.log("Account not found");
+                return;
+            }
+
+            console.log(`Account ${accNum6_1} Balance: $${account6_1.getBalance()}`);
+            output6.textContent = `Account ${accNum6_1} Balance: $${account6_1.getBalance()}`;
+        }
+    </script>
+
+
+</body>
+
+</html>
